@@ -21,7 +21,7 @@ Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padan
 ├── vercel.json                                   # Vercel Vite preset + SPA rewrite configuration
 ├── vite.config.ts                                # Vite configuration
 ├── public/
-│   ├── favicon.svg                               # Bespoke PNP × Cambodia crest icon
+│   ├── favicon.svg                               # Crest icon
 │   ├── images/
 │   │   └── Profile.png                           # Contact person profile portrait
 │   ├── logos/
