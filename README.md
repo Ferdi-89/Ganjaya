@@ -23,10 +23,10 @@ Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padan
 ├── public/
 │   ├── favicon.svg                               # Bespoke PNP × Cambodia crest icon
 │   ├── images/
-│   │   └── leoman-twijaya.png                    # Contact person profile portrait
+│   │   └── Profile.png                           # Contact person profile portrait
 │   ├── logos/
-│   │   ├── ganjaya-logo.png                      # GANJAYA partner logo
-│   │   └── pnp-logo.png                          # Politeknik Negeri Padang logo
+│   │   ├── logo1.png                             # logo
+│   │   └── logo2.png                             # Logo
 │   ├── manifest.webmanifest                      # Web app manifest
 │   └── og-image.svg                              # Social preview card image
 └── src/
