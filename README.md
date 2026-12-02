@@ -13,12 +13,20 @@ Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padan
 ├── .github/workflows/ci.yml                      # GitHub Actions CI (typecheck + production build)
 ├── .gitignore                                    # Ignores node_modules, dist, .env*, .vercel
 ├── DESIGN.md                                     # Documented visual system & tokens
+├── Flyer Internship Kamboja 2027 – Politeknik Negeri Padang.html  # Printable A4 program flyer
 ├── index.html                                    # Vite entrypoint, Open Graph & Twitter metadata
-├── package.json                                  # Scripts & dependencies
-├── vercel.json                                   # Vercel Vite preset + SPA rewrite configuration
 ├── Landing Page – Internship Cambodia 2027.html  # Preserved original HTML prototype (reference)
+├── package.json                                  # Scripts & dependencies
+├── tsconfig.json                                 # TypeScript project references
+├── vercel.json                                   # Vercel Vite preset + SPA rewrite configuration
+├── vite.config.ts                                # Vite configuration
 ├── public/
 │   ├── favicon.svg                               # Bespoke PNP × Cambodia crest icon
+│   ├── images/
+│   │   └── leoman-twijaya.png                    # Contact person profile portrait
+│   ├── logos/
+│   │   ├── ganjaya-logo.png                      # GANJAYA partner logo
+│   │   └── pnp-logo.png                          # Politeknik Negeri Padang logo
 │   ├── manifest.webmanifest                      # Web app manifest
 │   └── og-image.svg                              # Social preview card image
 └── src/
@@ -65,15 +73,14 @@ To override **REGISTER HERE** with a different form URL without editing source f
 
 ---
 
-## Pushing to GitHub
+## Repository & Contributing
 
-This repository is initialized locally on the `main` branch with no remote configured. To push to your GitHub repository:
+Clone this repository and create a branch or commit on `main`:
 
 ```bash
-git add .
-git commit -m "Initial Cambodia 2027 internship landing page"
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+git clone https://github.com/Ferdi-89/Ganjaya.git
+cd Ganjaya
+npm ci
 ```
 
 ---
