@@ -10,16 +10,20 @@ Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padan
 
 ```text
 ├── .env.example                                  # Documents VITE_REGISTRATION_URL
+├── .github/workflows/ci.yml                      # GitHub Actions CI (typecheck + production build)
 ├── .gitignore                                    # Ignores node_modules, dist, .env*, .vercel
-├── index.html                                    # Vite entrypoint + Open Graph metadata
+├── DESIGN.md                                     # Documented visual system & tokens
+├── index.html                                    # Vite entrypoint, Open Graph & Twitter metadata
 ├── package.json                                  # Scripts & dependencies
-├── vercel.json                                   # Vercel Vite preset configuration
+├── vercel.json                                   # Vercel Vite preset + SPA rewrite configuration
 ├── Landing Page – Internship Cambodia 2027.html  # Preserved original HTML prototype (reference)
 ├── public/
-│   └── favicon.svg                               # Bespoke PNP × Cambodia crest icon
+│   ├── favicon.svg                               # Bespoke PNP × Cambodia crest icon
+│   ├── manifest.webmanifest                      # Web app manifest
+│   └── og-image.svg                              # Social preview card image
 └── src/
     ├── config/program.ts                         # Single source of truth for copy & registration URL
-    ├── styles/                                   # Design tokens, base typography, section layouts
+    ├── styles/                                   # Modular CSS (tokens, global, header, hero, sections, modal)
     └── components/                               # Modular sections, bespoke SVGs, & modal
 ```
 
@@ -83,4 +87,3 @@ git push -u origin main
 3. Confirm the **Framework Preset** is **Vite** (auto-detected from `vercel.json`).
 4. *(Optional)* Under **Environment Variables**, add `VITE_REGISTRATION_URL` pointing to your Google Form.
 5. Click **Deploy**.
-"# Ganjaya" 

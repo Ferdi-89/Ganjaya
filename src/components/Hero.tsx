@@ -6,23 +6,27 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
-        <div className="hero-animate">
-          <div className="hero-meta-row">
-            <span className="hero-institution">{programConfig.institution}</span>
-            <span className="hero-pill">
+        <div>
+          <h1 id="hero-title" className="hero-title hero-lead">
+            {programConfig.programTitle}
+            <span className="hero-title-accent" translate="no">
+              {programConfig.programHighlight}
+            </span>
+          </h1>
+
+          <p className="hero-tagline hero-support-1">{programConfig.tagline}</p>
+
+          <div className="hero-affiliation hero-support-1">
+            <span className="hero-institution" translate="no">
+              {programConfig.institution}
+            </span>
+            <span className="hero-funding-tag">
               <ShieldCheck size={14} aria-hidden="true" />
               {programConfig.badgeLabel}
             </span>
           </div>
 
-          <h1 id="hero-title" className="hero-title">
-            {programConfig.programTitle}
-            <span className="hero-title-accent">{programConfig.programHighlight}</span>
-          </h1>
-
-          <p className="hero-tagline">{programConfig.tagline}</p>
-
-          <div className="hero-actions">
+          <div className="hero-actions hero-support-2">
             <a className="btn btn-primary" href="#apply">
               APPLY NOW
               <ArrowRight size={16} aria-hidden="true" />
@@ -32,7 +36,7 @@ export function Hero() {
             </a>
           </div>
 
-          <dl className="hero-facts">
+          <dl className="hero-facts hero-support-2">
             {programConfig.quickFacts.map((fact) => (
               <div key={fact.id} className="hero-fact-item">
                 <dt className="hero-fact-label">{fact.label}</dt>
@@ -42,7 +46,7 @@ export function Hero() {
           </dl>
         </div>
 
-        <div className="hero-animate">
+        <div className="hero-visual-enter">
           <CambodiaHeroScene />
         </div>
       </div>

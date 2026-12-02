@@ -13,12 +13,12 @@ export function RequirementsSection() {
 
   const total = programConfig.requirements.length;
   const count = checkedIndices.length;
-  const progressPercent = Math.round((count / total) * 100);
+  const progressRatio = count / total;
 
   return (
     <section
       id="requirements"
-      className="section section-alabaster section-divider"
+      className="section section-porcelain section-divider"
       aria-labelledby="requirements-heading"
     >
       <div className="wrap requirements-layout">
@@ -31,7 +31,7 @@ export function RequirementsSection() {
             application.
           </p>
 
-          <div className="readiness-meter" aria-live="polite">
+          <div className="readiness-meter">
             <div className="readiness-top">
               <span className="readiness-count">
                 Readiness Check: {count} / {total}
@@ -47,9 +47,12 @@ export function RequirementsSection() {
               )}
             </div>
             <div className="readiness-track" aria-hidden="true">
-              <div className="readiness-fill" style={{ width: `${progressPercent}%` }} />
+              <div
+                className="readiness-fill"
+                style={{ transform: `scaleX(${progressRatio})` }}
+              />
             </div>
-            <p className="readiness-status">
+            <p className="readiness-status" aria-live="polite">
               {count === total
                 ? 'All 6 eligibility criteria confirmed. You are ready to apply.'
                 : 'Select each criterion you meet to verify eligibility.'}
@@ -70,7 +73,7 @@ export function RequirementsSection() {
                   onClick={() => toggleRequirement(index)}
                 >
                   <span className="req-checkbox" aria-hidden="true">
-                    {isChecked && <Check size={16} strokeWidth={2.75} />}
+                    <Check size={16} strokeWidth={2.75} className="req-check-icon" />
                   </span>
                   <span className="req-text">{requirement}</span>
                 </button>

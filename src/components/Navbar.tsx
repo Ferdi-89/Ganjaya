@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { programConfig } from '../config/program';
 import { BrandCrest } from './BrandCrest';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -12,6 +13,7 @@ export function Navbar() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        toggleButtonRef.current?.focus();
       }
     };
 
@@ -37,8 +39,12 @@ export function Navbar() {
         <a className="brand-link" href="#top" onClick={closeMenu}>
           <BrandCrest />
           <span className="brand-text">
-            <span className="brand-uni">{programConfig.institution}</span>
-            <span className="brand-sub">CAMBODIA 2027</span>
+            <span className="brand-uni" translate="no">
+              {programConfig.institution}
+            </span>
+            <span className="brand-sub" translate="no">
+              CAMBODIA 2027
+            </span>
           </span>
         </a>
 
@@ -58,6 +64,7 @@ export function Navbar() {
         </nav>
 
         <button
+          ref={toggleButtonRef}
           type="button"
           className="menu-toggle"
           aria-expanded={menuOpen}
@@ -72,13 +79,18 @@ export function Navbar() {
       <div
         id="mobile-navigation-drawer"
         className={`mobile-drawer ${menuOpen ? 'is-open' : ''}`}
-        hidden={!menuOpen}
+        aria-hidden={!menuOpen}
       >
-        <nav className="wrap" aria-label="Mobile navigation">
+        <nav className="mobile-drawer-inner wrap" aria-label="Mobile navigation">
           <ul className="mobile-nav-list">
             {programConfig.navLinks.map((link) => (
               <li key={link.href}>
-                <a className="mobile-nav-link" href={link.href} onClick={closeMenu}>
+                <a
+                  className="mobile-nav-link"
+                  href={link.href}
+                  tabIndex={menuOpen ? undefined : -1}
+                  onClick={closeMenu}
+                >
                   <span>{link.label}</span>
                 </a>
               </li>
@@ -87,6 +99,7 @@ export function Navbar() {
               <a
                 className="btn btn-primary mobile-nav-cta"
                 href="#apply"
+                tabIndex={menuOpen ? undefined : -1}
                 onClick={closeMenu}
               >
                 APPLY NOW

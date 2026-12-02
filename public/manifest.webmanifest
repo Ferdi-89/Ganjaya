@@ -1,0 +1,16 @@
+{
+  "name": "International Internship Program Cambodia 2027",
+  "short_name": "Cambodia 2027",
+  "description": "Fully funded international internship in Cambodia with GANJAYA for Politeknik Negeri Padang students.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081B33",
+  "theme_color": "#081B33",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

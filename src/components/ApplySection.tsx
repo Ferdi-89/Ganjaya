@@ -10,10 +10,10 @@ export function ApplySection({ onOpenRegistrationModal }: ApplySectionProps) {
     <section id="apply" className="apply-band" aria-labelledby="apply-heading">
       <div className="wrap apply-layout">
         <div>
-          <span className="mono-label apply-eyebrow">{programConfig.applyEyebrow}</span>
           <h2 id="apply-heading" className="apply-heading">
             {programConfig.applyHeading}
           </h2>
+          <p className="apply-lead">{programConfig.applyEyebrow}</p>
           <div className="apply-cta-row">
             {programConfig.isRegistrationUrlConfigured ? (
               <a
@@ -41,8 +41,10 @@ export function ApplySection({ onOpenRegistrationModal }: ApplySectionProps) {
         </div>
 
         <div className="contact-card">
-          <span className="mono-label contact-role">Contact Person</span>
-          <h3 className="contact-name">{programConfig.contactPerson}</h3>
+          <h3 className="contact-name" translate="no">
+            {programConfig.contactPerson}
+          </h3>
+          <p className="contact-role">Contact Person</p>
           <a
             className="contact-wa-link"
             href={programConfig.whatsappUrl}

@@ -4,7 +4,7 @@ export function DatesSection() {
   return (
     <section
       id="dates"
-      className="section section-alabaster"
+      className="section section-porcelain"
       aria-labelledby="dates-heading"
     >
       <div className="wrap">
@@ -14,19 +14,15 @@ export function DatesSection() {
           </h2>
         </div>
 
-        <div className="timeline">
+        <ol className="timeline">
           {programConfig.dates.map((milestone) => (
-            <div key={milestone.id} className="timeline-item">
-              <div className="timeline-top" aria-hidden="true">
-                <span className="timeline-node">{milestone.step}</span>
-                <span className="timeline-rule" />
-              </div>
+            <li key={milestone.id} className="timeline-item">
               <span className="mono-label timeline-label">{milestone.label}</span>
               <strong className="timeline-value">{milestone.value}</strong>
               <p className="timeline-note">{milestone.note}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

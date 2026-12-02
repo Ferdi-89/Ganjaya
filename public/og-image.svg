@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#081B33" />
+  <circle cx="960" cy="210" r="240" fill="#D99B38" fill-opacity="0.14" />
+  <circle cx="240" cy="540" r="260" fill="#7EC8F0" fill-opacity="0.1" />
+  <rect x="64" y="64" width="1072" height="502" rx="20" stroke="#D99B38" stroke-opacity="0.35" stroke-width="2" />
+  <text x="112" y="156" fill="#7EC8F0" font-family="monospace" font-size="22" letter-spacing="3">POLITEKNIK NEGERI PADANG × GANJAYA</text>
+  <text x="112" y="256" fill="#F5F7FA" font-family="Georgia, serif" font-size="64" font-weight="600">International Internship Program</text>
+  <text x="112" y="346" fill="#D99B38" font-family="sans-serif" font-size="72" font-weight="700">CAMBODIA 2027</text>
+  <text x="112" y="424" fill="#B8CCE0" font-family="sans-serif" font-size="28">69 Participants · Fully Funded · Departure January 2027</text>
+  <line x1="112" y1="472" x2="1088" y2="472" stroke="#F5F7FA" stroke-opacity="0.18" stroke-width="1.5" />
+  <text x="112" y="518" fill="#F5F7FA" font-family="monospace" font-size="20" letter-spacing="2">“YOUR CAREER, YOUR GLOBAL JOURNEY!”</text>
+</svg>

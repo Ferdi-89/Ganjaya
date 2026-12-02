@@ -8,25 +8,34 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 16px + env(safe-area-inset-top, 0px));
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-color: var(--stone-strong) var(--porcelain);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (pointer: fine) {
   html {
-    scroll-behavior: auto;
+    overscroll-behavior: none;
   }
+}
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--porcelain);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--stone-strong);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--porcelain);
 }
 
 body {
   margin: 0;
-  background-color: var(--alabaster);
+  background-color: var(--porcelain);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -60,19 +69,35 @@ p,
 ul,
 ol,
 dl,
-dd {
+dd,
+figure,
+figcaption {
   margin: 0;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
   color: inherit;
   text-underline-offset: 0.22em;
+  touch-action: manipulation;
 }
 
-button {
+button,
+[role='button'] {
   font: inherit;
   color: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 .wrap {
@@ -90,7 +115,7 @@ button {
   padding: 12px 18px;
   background-color: var(--gold-bright);
   color: var(--navy-deep);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   border-radius: 0 0 var(--radius-sm) 0;
 }
@@ -104,7 +129,7 @@ button {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2rem, 3.8vw, 3rem);
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -113,7 +138,7 @@ button {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
@@ -129,19 +154,21 @@ button {
   border: 1.5px solid transparent;
   font-family: var(--font-sans);
   font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-decoration: none;
   white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
   transition:
-    transform var(--duration-fast) var(--ease-out),
+    transform var(--duration-press) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -149,31 +176,10 @@ button {
   color: var(--navy-deep);
 }
 
-.btn-primary:hover {
-  background-color: #E3A746;
-  transform: translateY(-2px);
-}
-
-.btn-sky {
-  background-color: var(--sky);
-  color: var(--navy-deep);
-}
-
-.btn-sky:hover {
-  background-color: #93D3F5;
-  transform: translateY(-2px);
-}
-
 .btn-outline-light {
   background-color: transparent;
   color: var(--ink-on-dark);
-  border-color: rgba(248, 246, 241, 0.36);
-}
-
-.btn-outline-light:hover {
-  border-color: var(--sky);
-  color: var(--sky);
-  transform: translateY(-2px);
+  border-color: rgba(245, 247, 250, 0.36);
 }
 
 .btn-sm {
@@ -182,17 +188,34 @@ button {
   font-size: 0.8125rem;
 }
 
-@keyframes heroEnter {
-  from {
-    opacity: 0.01;
-    transform: translateY(10px);
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: #E3A746;
+    transform: translateY(-1px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .btn-outline-light:hover {
+    border-color: var(--sky);
+    color: var(--sky);
+    transform: translateY(-1px);
   }
 }
 
-.hero-animate {
-  animation: heroEnter 540ms var(--ease-out) both;
+/* Reduced motion: preserve gentle opacity transitions while dropping position/scale motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .btn:active,
+  .btn:hover {
+    transform: none;
+  }
 }

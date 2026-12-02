@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { programConfig } from '../config/program';
 
@@ -10,12 +10,33 @@ interface RegistrationModalProps {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const EXIT_DURATION_MS = 165;
+
 export function RegistrationModal({ isOpen, onClose }: RegistrationModalProps) {
+  const [isMounted, setIsMounted] = useState(isOpen);
+  const [isVisible, setIsVisible] = useState(false);
+
   const panelRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (isOpen) {
+      setIsMounted(true);
+      const raf = requestAnimationFrame(() => {
+        setIsVisible(true);
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
+    setIsVisible(false);
+    const timer = window.setTimeout(() => {
+      setIsMounted(false);
+    }, EXIT_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -24,7 +45,9 @@ export function RegistrationModal({ isOpen, onClose }: RegistrationModalProps) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    closeButtonRef.current?.focus();
+    const focusTimer = requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -62,6 +85,7 @@ export function RegistrationModal({ isOpen, onClose }: RegistrationModalProps) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      cancelAnimationFrame(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
       const opener = previousFocusRef.current;
@@ -71,11 +95,11 @@ export function RegistrationModal({ isOpen, onClose }: RegistrationModalProps) {
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!isMounted) return null;
 
   return (
     <div
-      className="modal-backdrop"
+      className={`modal-backdrop ${isVisible ? 'is-visible' : ''}`}
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
@@ -93,10 +117,12 @@ export function RegistrationModal({ isOpen, onClose }: RegistrationModalProps) {
       >
         <div className="modal-header">
           <div>
-            <span className="mono-label">{programConfig.partnershipShort}</span>
             <h2 id="registration-modal-title" className="modal-title">
               Application &amp; Registration Guidance
             </h2>
+            <p className="mono-label modal-partner-sub" translate="no">
+              {programConfig.partnershipShort}
+            </p>
           </div>
           <button
             ref={closeButtonRef}
@@ -113,8 +139,8 @@ export function RegistrationModal({ isOpen, onClose }: RegistrationModalProps) {
           <p className="modal-note">
             The online registration portal URL has not been published to this preview yet. Students
             applying for the January 2027 cohort (Deadline: December 2026) can contact{' '}
-            <strong>{programConfig.contactPerson}</strong> directly via WhatsApp for the active
-            Google Form link and submission instructions.
+            <strong translate="no">{programConfig.contactPerson}</strong> directly via WhatsApp for
+            the active Google Form link and submission instructions.
           </p>
 
           <div className="modal-checklist">

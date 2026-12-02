@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Registration Modal (Enter/Exit Transitions & Mobile Safe Areas)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: rgba(8, 27, 51, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(20px, env(safe-area-inset-top, 0px))
+    max(20px, env(safe-area-inset-right, 0px))
+    max(20px, env(safe-area-inset-bottom, 0px))
+    max(20px, env(safe-area-inset-left, 0px));
+  opacity: 0;
+  transition: opacity var(--duration-modal-exit) var(--ease-out);
+}
+
+.modal-backdrop.is-visible {
+  opacity: 1;
+  transition: opacity var(--duration-modal-enter) var(--ease-out);
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 600px;
+  max-height: min(92dvh, 740px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--shadow-modal);
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.96) translateY(8px);
+  transition:
+    opacity var(--duration-modal-exit) var(--ease-out),
+    transform var(--duration-modal-exit) var(--ease-out);
+}
+
+.modal-backdrop.is-visible .modal-panel {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity var(--duration-modal-enter) var(--ease-out),
+    transform var(--duration-modal-enter) var(--ease-out);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--stone);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.modal-partner-sub {
+  margin-top: 6px;
+  color: var(--ink-muted);
+}
+
+.modal-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stone);
+  background-color: var(--porcelain);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.modal-close:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-close:hover {
+    border-color: var(--navy);
+    background-color: var(--paper-cool);
+  }
+}
+
+.modal-body {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-note {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.modal-checklist {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--porcelain);
+  border: 1px solid var(--stone);
+}
+
+.modal-checklist-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.modal-checklist ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.modal-config-hint {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--paper-cool);
+  border: 1px solid var(--stone);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.modal-config-hint code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.modal-actions {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal-actions .btn {
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+  line-height: 1.35;
+}
+
+.modal-actions .btn svg {
+  flex-shrink: 0;
+}
+
+.modal-actions .btn-secondary-dark {
+  background-color: var(--porcelain);
+  color: var(--ink);
+  border-color: var(--stone-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-actions .btn-secondary-dark:hover {
+    border-color: var(--ink);
+  }
+}
+
+@media (max-width: 540px) {
+  .modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal-actions > * {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-panel {
+    transform: none;
+    transition: opacity 150ms ease;
+  }
+
+  .modal-close:active {
+    transform: none;
+  }
+}
