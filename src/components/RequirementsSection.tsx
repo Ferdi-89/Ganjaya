@@ -18,7 +18,7 @@ export function RequirementsSection() {
   return (
     <section
       id="requirements"
-      className="section section-porcelain section-divider"
+      className="section section-paper section-divider"
       aria-labelledby="requirements-heading"
     >
       <div className="wrap requirements-layout">

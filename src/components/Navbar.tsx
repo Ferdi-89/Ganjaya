@@ -17,7 +17,7 @@ export function Navbar() {
     };
 
     const handleResize = () => {
-      if (window.innerWidth > 820) {
+      if (window.innerWidth > 920) {
         setMenuOpen(false);
       }
     };

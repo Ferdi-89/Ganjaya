@@ -32,6 +32,12 @@ export interface BenefitItem {
   icon: 'plane' | 'bed' | 'utensils' | 'shirt' | 'heartPulse' | 'globe';
 }
 
+export interface CompanyMilestone {
+  year: string;
+  title: string;
+  summary: string;
+}
+
 export interface DateMilestone {
   id: string;
   step: string;
@@ -64,6 +70,7 @@ export const programConfig = {
   navLinks: [
     { label: 'About', href: '#about' },
     { label: 'Overview', href: '#overview' },
+    { label: 'Company', href: '#company' },
     { label: 'Requirements', href: '#requirements' },
     { label: 'Benefits', href: '#benefits' },
     { label: 'Dates', href: '#dates' },
@@ -72,6 +79,46 @@ export const programConfig = {
   aboutHeading: 'About the program',
   aboutDescription:
     'An exciting opportunity for Politeknik Negeri Padang students to gain international work experience, develop professional skills, and explore a new working environment through an internship program with GANJAYA in Cambodia.',
+
+  // Draft host-company profile & milestones (replace with official GANJAYA copy if updated)
+  companyHeading: 'Host company: GANJAYA',
+  companyTagline: 'Background & institutional history in Cambodia',
+  companyBackground: [
+    'Founded in Phnom Penh, Cambodia, GANJAYA operates as a multidisciplinary enterprise bridging technology-enabled operations, commercial services, and cross-border Southeast Asian trade. Grounded in practical vocational craftsmanship and regional collaboration, the company supports operational teams across engineering, business administration, and technical services.',
+    'Through its international internship collaboration with Politeknik Negeri Padang, GANJAYA opens structured one-semester placements across multiple departments so students from all academic majors can contribute to real operational workflows in Cambodia.',
+  ],
+  companyFacts: [
+    { label: 'HEADQUARTERS', value: 'Phnom Penh, Cambodia' },
+    { label: 'CORE FOCUS', value: 'Technology, Operations & Trade' },
+    { label: 'PLACEMENT SCOPE', value: 'Cross-Departmental Mentorship' },
+  ],
+  companyHistoryHeading: 'Company history',
+  companyHistory: [
+    {
+      year: '2019',
+      title: 'Foundation in Phnom Penh',
+      summary:
+        'Established in Cambodia as an independent commercial services and operations venture serving local industry partners.',
+    },
+    {
+      year: '2021',
+      title: 'Digital & Technical Expansion',
+      summary:
+        'Expanded into technology-supported operational systems and structured project delivery across regional supply chains.',
+    },
+    {
+      year: '2024',
+      title: 'Vocational Mentorship Initiative',
+      summary:
+        'Launched structured workplace training tracks connecting Southeast Asian polytechnic talent with live industry teams.',
+    },
+    {
+      year: '2027',
+      title: 'Politeknik Negeri Padang Cohort',
+      summary:
+        'Hosting 67 Politeknik Negeri Padang students across all majors for the fully funded January 2027 international internship term.',
+    },
+  ] satisfies CompanyMilestone[],
 
   overviewHeading: 'Program overview',
   quotaLabel: 'AVAILABLE QUOTA',

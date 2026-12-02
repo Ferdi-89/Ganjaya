@@ -286,7 +286,160 @@
 }
 
 /* ==========================================================================
-   Section 3: Eligibility & Requirements (Unified Interactive Ledger)
+   Section 3: Host Company Background & History (GANJAYA)
+   ========================================================================== */
+.company-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.company-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.company-tagline {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.company-prose {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 1.025rem;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 60ch;
+}
+
+.company-facts {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--stone);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.company-fact-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.company-fact-pair dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.company-fact-pair dd {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.company-history-col {
+  background-color: var(--paper);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3vw, 30px);
+}
+
+.company-history-heading {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--stone);
+}
+
+.company-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.company-milestone {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 14px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--stone);
+  align-items: start;
+}
+
+.company-milestone:last-child {
+  padding-bottom: 4px;
+  border-bottom: 0;
+}
+
+.company-year {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--paper-cool);
+  border: 1px solid var(--stone);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.company-milestone-body {
+  min-width: 0;
+}
+
+.company-milestone-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.company-milestone-summary {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .company-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .company-facts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .company-milestone {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* ==========================================================================
+   Section 4: Eligibility & Requirements (Unified Interactive Ledger)
    ========================================================================== */
 .requirements-layout {
   display: grid;

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ApplySection } from './components/ApplySection';
 import { BenefitsSection } from './components/BenefitsSection';
+import { CompanySection } from './components/CompanySection';
 import { DatesSection } from './components/DatesSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -55,6 +56,7 @@ export function App() {
         <Hero />
         <AboutSection />
         <OverviewSection />
+        <CompanySection />
         <RequirementsSection />
         <BenefitsSection />
         <DatesSection />
