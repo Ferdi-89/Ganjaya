@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#081B33"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" stroke="#D99B38" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Meridian horizon arc -->
+  <path d="M13 42C20 33 44 33 51 42" stroke="#7EC8F0" stroke-width="2" stroke-linecap="round"/>
+  <!-- Stylized Padang-Cambodia twin architectural crown -->
+  <path d="M15 39L21 20L27 32L32 14L37 32L43 20L49 39" stroke="#D99B38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Foundation plinth -->
+  <path d="M14 47H50" stroke="#F8F6F1" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="32" cy="14" r="2.2" fill="#F8F6F1"/>
+</svg>
