@@ -1,8 +1,8 @@
 # International Internship Program — Cambodia 2027
 
-**Politeknik Negeri Padang × GANJAYA Cambodia**
+**GANJAYA Cambodia**
 
-Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padang international internship program in Cambodia (`January 2027` cohort, `67` participants, fully funded).
+Modern React 19 + TypeScript + Vite landing page  (`January 2027` cohort, `67` participants, fully funded).
 
 ---
 
@@ -13,7 +13,7 @@ Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padan
 ├── .github/workflows/ci.yml                      # GitHub Actions CI (typecheck + production build)
 ├── .gitignore                                    # Ignores node_modules, dist, .env*, .vercel
 ├── DESIGN.md                                     # Documented visual system & tokens
-├── Flyer Internship Kamboja 2027 – Politeknik Negeri Padang.html  # Printable A4 program flyer
+├── Flyer Internship Kamboja 2027.html            # Printable A4 program flyer
 ├── index.html                                    # Vite entrypoint, Open Graph & Twitter metadata
 ├── Landing Page – Internship Cambodia 2027.html  # Preserved original HTML prototype (reference)
 ├── package.json                                  # Scripts & dependencies
@@ -94,3 +94,6 @@ npm ci
 3. Confirm the **Framework Preset** is **Vite** (auto-detected from `vercel.json`).
 4. *(Optional)* Under **Environment Variables**, add `VITE_REGISTRATION_URL` pointing to your Google Form.
 5. Click **Deploy**.
+
+Disclaimer:
+This is for illustration purposes only.
