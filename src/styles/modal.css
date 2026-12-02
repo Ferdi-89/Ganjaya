@@ -5,7 +5,7 @@
   position: fixed;
   inset: 0;
   z-index: 80;
-  background-color: rgba(8, 27, 51, 0.72);
+  background-color: rgba(42, 6, 20, 0.74);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;

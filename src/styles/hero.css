@@ -7,13 +7,10 @@
   align-items: center;
   min-height: min(728px, calc(100svh - var(--header-height)));
   background-color: var(--navy-deep);
-  background-image:
-    radial-gradient(circle at 82% 24%, rgba(217, 155, 56, 0.15), transparent 44%),
-    radial-gradient(circle at 15% 85%, rgba(126, 200, 240, 0.11), transparent 46%),
-    linear-gradient(175deg, #07162B 0%, var(--navy-deep) 58%, #0C2545 100%);
+  background-image: linear-gradient(165deg, #3d0b1e 0%, #6d1434 55%, #8a1a3f 100%);
   color: var(--ink-on-dark);
   padding-block: clamp(36px, 5.5vh, 64px);
-  border-bottom: 1px solid rgba(217, 155, 56, 0.25);
+  border-bottom: 1px solid rgba(255, 210, 63, 0.28);
 }
 
 .hero-grid {
@@ -50,7 +47,7 @@
   font-style: italic;
   font-weight: 400;
   font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
-  color: var(--sky);
+  color: var(--ink-on-dark-muted);
   letter-spacing: 0.01em;
 }
 
@@ -76,9 +73,9 @@
   gap: 6px;
   padding: 4px 11px;
   border-radius: var(--radius-pill);
-  background-color: rgba(126, 200, 240, 0.13);
-  border: 1px solid rgba(126, 200, 240, 0.34);
-  color: var(--sky);
+  background-color: rgba(255, 210, 63, 0.14);
+  border: 1px solid rgba(255, 210, 63, 0.42);
+  color: var(--gold-bright);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -97,7 +94,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 30px;
   padding-top: 22px;
-  border-top: 1px solid rgba(245, 247, 250, 0.16);
+  border-top: 1px solid rgba(255, 217, 228, 0.2);
   gap: 16px;
 }
 
@@ -112,7 +109,7 @@
   font-family: var(--font-mono);
   font-size: clamp(1.125rem, 1.85vw, 1.45rem);
   font-weight: 600;
-  color: var(--ink-on-dark);
+  color: var(--gold-bright);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   white-space: nowrap;
@@ -127,10 +124,10 @@
 .hero-visual-frame {
   position: relative;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(217, 155, 56, 0.28);
-  background-color: #091E38;
+  border: 1px solid rgba(255, 210, 63, 0.34);
+  background-color: #2a0614;
   overflow: hidden;
-  box-shadow: 0 24px 48px rgba(4, 12, 24, 0.45);
+  box-shadow: 0 24px 48px rgba(32, 4, 15, 0.5);
 }
 
 .hero-scene-svg {
@@ -143,8 +140,8 @@
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.28fr) minmax(0, 0.94fr);
   gap: 12px;
   padding: 14px 20px;
-  background-color: #061426;
-  border-top: 1px solid rgba(245, 247, 250, 0.14);
+  background-color: #2a0614;
+  border-top: 1px solid rgba(255, 217, 228, 0.16);
 }
 
 .hero-dossier-cell {
@@ -156,7 +153,7 @@
 
 .hero-dossier-cell + .hero-dossier-cell {
   padding-left: 14px;
-  border-left: 1px solid rgba(245, 247, 250, 0.14);
+  border-left: 1px solid rgba(255, 217, 228, 0.16);
 }
 
 .hero-dossier-label {
@@ -181,7 +178,7 @@
 }
 
 .hero-dossier-value--sky {
-  color: var(--sky);
+  color: var(--ink-on-dark-muted);
 }
 
 /* Choreographed Non-Uniform Hero Entrance */
@@ -264,7 +261,7 @@
     padding-left: 0;
     padding-top: 10px;
     border-left: 0;
-    border-top: 1px solid rgba(245, 247, 250, 0.12);
+    border-top: 1px solid rgba(255, 217, 228, 0.14);
   }
 }
 

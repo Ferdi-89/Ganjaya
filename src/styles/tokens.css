@@ -1,26 +1,30 @@
 :root {
-  /* Institutional & Maritime-Diplomatic Palette (Zero Violet / Zero Cream-Beige) */
-  --navy-deep: #081B33;
-  --navy: #0E2A4D;
-  --navy-surface: #13325A;
-  --porcelain: #F5F7FA;
-  --paper: #FFFFFF;
-  --paper-cool: #EAEFF5;
-  --stone: #D5DDE7;
-  --stone-strong: #B8C4D4;
+  /* Institutional Burgundy, Crimson Rose & Cambodian Saffron Gold Palette */
+  --navy-deep: #3d0b1e;
+  --navy: #8a1a3f;
+  --navy-surface: #b22958;
+  --rose: #d9457a;
+  --rose-bright: #e0527f;
+  --blossom-pink: #f48fb1;
+
+  --porcelain: #fff0f5;
+  --paper: #ffffff;
+  --paper-cool: #fde6ee;
+  --stone: #f6cfdc;
+  --stone-strong: #dfa6b9;
 
   /* Ink */
-  --ink: #081B33;
-  --ink-muted: #46576B;
-  --ink-on-dark: #F5F7FA;
-  --ink-on-dark-muted: #B8CCE0;
+  --ink: #3d0b1e;
+  --ink-muted: #7a4a5c;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: #ffd9e4;
 
-  /* Dual-Nation Accents: Cambodian Sandstone Gold & Mekong Sky */
-  --gold: #B9791D;
-  --gold-bright: #D99B38;
-  --gold-soft: rgba(217, 155, 56, 0.14);
-  --sky: #7EC8F0;
-  --sky-soft: rgba(126, 200, 240, 0.14);
+  /* Dual-Nation Accents: Cambodian Saffron Gold & Blossom Highlights */
+  --gold: #8a1a3f;
+  --gold-bright: #ffd23f;
+  --gold-soft: rgba(255, 210, 63, 0.16);
+  --sky: #ffd23f;
+  --sky-soft: rgba(255, 210, 63, 0.16);
 
   /* Typography */
   --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -35,7 +39,7 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
-  --shadow-modal: 0 24px 60px rgba(8, 27, 51, 0.36);
+  --shadow-modal: 0 24px 60px rgba(42, 6, 20, 0.42);
 
   /* Motion Curves & Timing (Emil Design Engineering) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -46,4 +50,28 @@
   --duration-base: 240ms;
   --duration-modal-enter: 220ms;
   --duration-modal-exit: 160ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --porcelain: #261019;
+    --paper: #1a0a10;
+    --paper-cool: #2f1520;
+    --stone: #4a2231;
+    --stone-strong: #6d3449;
+    --ink: #fbeaf0;
+    --ink-muted: #d3a9b8;
+    --gold: #ffd23f;
+  }
+}
+
+:root[data-theme='dark'] {
+  --porcelain: #261019;
+  --paper: #1a0a10;
+  --paper-cool: #2f1520;
+  --stone: #4a2231;
+  --stone-strong: #6d3449;
+  --ink: #fbeaf0;
+  --ink-muted: #d3a9b8;
+  --gold: #ffd23f;
 }

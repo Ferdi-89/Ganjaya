@@ -4,8 +4,8 @@
   "description": "Fully funded international internship in Cambodia with GANJAYA for Politeknik Negeri Padang students.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#081B33",
-  "theme_color": "#081B33",
+  "background_color": "#3d0b1e",
+  "theme_color": "#3d0b1e",
   "icons": [
     {
       "src": "/favicon.svg",
