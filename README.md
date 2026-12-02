@@ -1,8 +1,8 @@
 # International Internship Program — Cambodia 2027
 
-**Politeknik Negeri Padang × GANJAYA Cambodia**
+**GANJAYA Cambodia**
 
-Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padang international internship program in Cambodia (`January 2027` cohort, `67` participants, fully funded).
+Modern React 19 + TypeScript + Vite landing page  (`January 2027` cohort, `67` participants, fully funded).
 
 ---
 
@@ -13,12 +13,20 @@ Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padan
 ├── .github/workflows/ci.yml                      # GitHub Actions CI (typecheck + production build)
 ├── .gitignore                                    # Ignores node_modules, dist, .env*, .vercel
 ├── DESIGN.md                                     # Documented visual system & tokens
+├── Flyer Internship Kamboja 2027.html            # Printable A4 program flyer
 ├── index.html                                    # Vite entrypoint, Open Graph & Twitter metadata
-├── package.json                                  # Scripts & dependencies
-├── vercel.json                                   # Vercel Vite preset + SPA rewrite configuration
 ├── Landing Page – Internship Cambodia 2027.html  # Preserved original HTML prototype (reference)
+├── package.json                                  # Scripts & dependencies
+├── tsconfig.json                                 # TypeScript project references
+├── vercel.json                                   # Vercel Vite preset + SPA rewrite configuration
+├── vite.config.ts                                # Vite configuration
 ├── public/
-│   ├── favicon.svg                               # Bespoke PNP × Cambodia crest icon
+│   ├── favicon.svg                               # Crest icon
+│   ├── images/
+│   │   └── Profile.png                           # Contact person profile portrait
+│   ├── logos/
+│   │   ├── logo1.png                             # logo
+│   │   └── logo2.png                             # Logo
 │   ├── manifest.webmanifest                      # Web app manifest
 │   └── og-image.svg                              # Social preview card image
 └── src/
@@ -65,15 +73,14 @@ To override **REGISTER HERE** with a different form URL without editing source f
 
 ---
 
-## Pushing to GitHub
+## Repository & Contributing
 
-This repository is initialized locally on the `main` branch with no remote configured. To push to your GitHub repository:
+Clone this repository and create a branch or commit on `main`:
 
 ```bash
-git add .
-git commit -m "Initial Cambodia 2027 internship landing page"
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+git clone https://github.com/Ferdi-89/Ganjaya.git
+cd Ganjaya
+npm ci
 ```
 
 ---
@@ -87,3 +94,6 @@ git push -u origin main
 3. Confirm the **Framework Preset** is **Vite** (auto-detected from `vercel.json`).
 4. *(Optional)* Under **Environment Variables**, add `VITE_REGISTRATION_URL` pointing to your Google Form.
 5. Click **Deploy**.
+
+Disclaimer:
+This is for illustration purposes only.
