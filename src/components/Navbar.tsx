@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { programConfig } from '../config/program';
-import { BrandCrest } from './BrandCrest';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,7 +36,26 @@ export function Navbar() {
     <header className="site-header">
       <div className="wrap header-inner">
         <a className="brand-link" href="#top" onClick={closeMenu}>
-          <BrandCrest />
+          <span className="brand-crests">
+            <span className="brand-crest-badge">
+              <img
+                src="/logos/pnp-logo.png"
+                alt="Politeknik Negeri Padang official logo"
+                width={32}
+                height={32}
+                decoding="async"
+              />
+            </span>
+            <span className="brand-crest-badge">
+              <img
+                src="/logos/ganjaya-logo.png"
+                alt="GANJAYA official logo"
+                width={32}
+                height={32}
+                decoding="async"
+              />
+            </span>
+          </span>
           <span className="brand-text">
             <span className="brand-uni" translate="no">
               {programConfig.institution}

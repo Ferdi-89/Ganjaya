@@ -56,6 +56,51 @@
   color: var(--ink-muted);
 }
 
+.about-crests {
+  margin-top: 6px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-crest-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.partner-crest-medallion {
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  border: 1px solid var(--stone);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.partner-crest-medallion img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.about-crest-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.about-crest-sep {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
 .about-copy {
   font-size: clamp(1.125rem, 1.8vw, 1.375rem);
   line-height: 1.65;
@@ -738,6 +783,38 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.footer-crests {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.footer-crest-badge {
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 7px;
+  background-color: #ffffff;
+  border: 1px solid rgba(61, 11, 30, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-crest-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .footer-partner {

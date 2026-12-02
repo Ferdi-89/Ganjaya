@@ -12,7 +12,7 @@
  *   When left empty, clicking "REGISTER HERE" opens an accessible application
  *   readiness & direct WhatsApp registration dialog instead of a broken `#` link.
  */
-export const DEFAULT_REGISTRATION_URL = '';
+export const DEFAULT_REGISTRATION_URL = 'https://forms.gle/JZfeKGYF1fQf1PcA8';
 
 const envRegistrationUrl = import.meta.env.VITE_REGISTRATION_URL?.trim() ?? '';
 const resolvedRegistrationUrl = envRegistrationUrl || DEFAULT_REGISTRATION_URL.trim();
@@ -54,9 +54,9 @@ export const programConfig = {
   badgeLabel: 'FULLY FUNDED INTERNSHIP',
   tagline: '“YOUR CAREER, YOUR GLOBAL JOURNEY!”',
 
-  quota: 69,
+  quota: 67,
   quickFacts: [
-    { id: 'participants', value: '69', label: 'Participants' },
+    { id: 'participants', value: '67', label: 'Participants' },
     { id: 'departure', value: 'Jan 2027', label: 'Departure' },
     { id: 'duration', value: '~1 Semester', label: 'Duration' },
   ],

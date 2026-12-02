@@ -2,7 +2,7 @@
 
 **Politeknik Negeri Padang × GANJAYA Cambodia**
 
-Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padang international internship program in Cambodia (`January 2027` cohort, `69` participants, fully funded).
+Modern React 19 + TypeScript + Vite landing page for the Politeknik Negeri Padang international internship program in Cambodia (`January 2027` cohort, `67` participants, fully funded).
 
 ---
 
@@ -50,9 +50,9 @@ npm run preview
 
 ## Configuring the Registration Link (`REGISTER HERE`)
 
-By default, clicking **REGISTER HERE** opens an accessible application guidance modal with the eligibility summary and a direct WhatsApp contact link to **Leoman Twijaya** (`083152157643`).
+`REGISTER HERE` is configured to open the official Google Form (`https://forms.gle/JZfeKGYF1fQf1PcA8`) via `DEFAULT_REGISTRATION_URL` in `src/config/program.ts`.
 
-To link **REGISTER HERE** directly to your live Google Form:
+To override **REGISTER HERE** with a different form URL without editing source files:
 
 1. **Via Environment Variable (Recommended for Vercel / Local Dev):**
    - Copy `.env.example` to `.env.local` and set:

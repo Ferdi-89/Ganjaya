@@ -58,7 +58,7 @@ components:
 
 **Creative North Star: "The Burgundy & Saffron Diplomatic Dossier"**
 
-An institutional editorial system built for **Politeknik Negeri Padang × GANJAYA Cambodia**, grounded in the client's deep burgundy (`#3d0b1e`), crimson (`#8a1a3f`), rose (`#d9457a`), soft blush (`#fff0f5`), and Cambodian saffron-gold (`#ffd23f`) palette, paired with `69` available cohort slots.
+An institutional editorial system built for **Politeknik Negeri Padang × GANJAYA Cambodia**, grounded in the client's deep burgundy (`#3d0b1e`), crimson (`#8a1a3f`), rose (`#d9457a`), soft blush (`#fff0f5`), and Cambodian saffron-gold (`#ffd23f`) palette, paired with `67` available cohort slots.
 
 **Key Characteristics:**
 - High-contrast alternating bands (`#3d0b1e`–`#8a1a3f` deep burgundy/crimson hero, benefits, and apply bands vs. `#ffffff` and `#fff0f5` editorial sections, closing with `#ffd23f` saffron footer).
@@ -86,7 +86,7 @@ An institutional editorial system built for **Politeknik Negeri Padang × GANJAY
 ### Do:
 - **Do** use `transform` and `opacity` for all transitions (`scaleX` for the readiness progress bar).
 - **Do** gate hover transforms behind `@media (hover: hover) and (pointer: fine)` and ship gentle opacity fallbacks under `prefers-reduced-motion: reduce`.
-- **Do** keep `69` participants synchronized in `src/config/program.ts` and `index.html`.
+- **Do** keep `67` participants synchronized in `src/config/program.ts` and `index.html`.
 
 ### Don't:
 - **Don't** place tracked uppercase kickers directly above `h1`, `h2`, or `h3` headings.

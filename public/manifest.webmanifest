@@ -8,9 +8,14 @@
   "theme_color": "#3d0b1e",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/logos/pnp-logo.png",
+      "sizes": "240x240",
+      "type": "image/png"
+    },
+    {
+      "src": "/logos/ganjaya-logo.png",
+      "sizes": "256x256",
+      "type": "image/png"
     }
   ]
 }

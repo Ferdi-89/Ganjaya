@@ -12,6 +12,42 @@ export function AboutSection() {
           <p className="about-partner-tag" translate="no">
             {programConfig.partnershipShort}
           </p>
+
+          <div className="about-crests">
+            <div className="about-crest-item">
+              <span className="partner-crest-medallion">
+                <img
+                  src="/logos/pnp-logo.png"
+                  alt="Politeknik Negeri Padang official crest"
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="about-crest-name" translate="no">
+                Politeknik Negeri Padang
+              </span>
+            </div>
+            <span className="about-crest-sep" aria-hidden="true">
+              ×
+            </span>
+            <div className="about-crest-item">
+              <span className="partner-crest-medallion">
+                <img
+                  src="/logos/ganjaya-logo.png"
+                  alt="GANJAYA official logo"
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="about-crest-name" translate="no">
+                GANJAYA
+              </span>
+            </div>
+          </div>
         </div>
 
         <div>

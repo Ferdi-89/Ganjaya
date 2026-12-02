@@ -1,214 +1,346 @@
+import { useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 import { programConfig } from '../config/program';
 
+const ROUTE_PATH = 'M 201 340 Q 268 182 412 116';
+
 export function CambodiaHeroScene() {
+  const [isPaused, setIsPaused] = useState(false);
+
   return (
-    <div className="hero-visual-frame">
-      <svg
-        className="hero-scene-svg"
-        viewBox="0 0 600 395"
-        fill="none"
-        role="img"
-        aria-label="Architectural route vector diagram connecting Politeknik Negeri Padang in Indonesia to GANJAYA in Cambodia"
-      >
-        <defs>
-          <linearGradient id="dawnSky" x1="300" y1="0" x2="300" y2="395" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#3d0b1e" />
-            <stop offset="56%" stopColor="#8a1a3f" />
-            <stop offset="88%" stopColor="#c43668" />
-            <stop offset="100%" stopColor="#e0527f" stopOpacity="0.72" />
-          </linearGradient>
-          <radialGradient
-            id="sunHalo"
-            cx="0"
-            cy="0"
-            r="1"
-            gradientUnits="userSpaceOnUse"
-            gradientTransform="translate(396 246) rotate(90) scale(165 215)"
-          >
-            <stop offset="0%" stopColor="#ffd23f" stopOpacity="0.46" />
-            <stop offset="55%" stopColor="#f48fb1" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#3d0b1e" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="routeArc" x1="92" y1="204" x2="430" y2="146" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#ffd9e4" />
-            <stop offset="100%" stopColor="#ffd23f" />
-          </linearGradient>
-          <g id="rumduolPetal">
-            <path d="M0 0C-15 -14 -17 -38 0 -49C17 -38 15 -14 0 0Z" />
+    <div className={`hero-visual-frame ${isPaused ? 'is-map-paused' : ''}`}>
+      <div className="hero-map-stage">
+        <button
+          type="button"
+          className="hero-map-toggle"
+          aria-pressed={isPaused}
+          aria-label={isPaused ? 'Play route animation' : 'Pause route animation'}
+          onClick={() => setIsPaused((prev) => !prev)}
+        >
+          {isPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+          <span>{isPaused ? 'Play' : 'Pause'}</span>
+        </button>
+
+        <svg
+          className="hero-scene-svg"
+          viewBox="0 0 600 395"
+          fill="none"
+          role="img"
+          aria-label="Animated map showing the international internship flight route from Padang, Indonesia to Cambodia"
+        >
+          <defs>
+            <linearGradient id="seaBackdrop" x1="0" y1="0" x2="600" y2="395" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#2c0715" />
+              <stop offset="55%" stopColor="#490e24" />
+              <stop offset="100%" stopColor="#35091a" />
+            </linearGradient>
+
+            <linearGradient id="routeArc" x1="201" y1="340" x2="412" y2="116" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#ffd9e4" />
+              <stop offset="50%" stopColor="#ffd23f" />
+              <stop offset="100%" stopColor="#ffd23f" />
+            </linearGradient>
+
+            <linearGradient id="cambodiaFill" x1="320" y1="64" x2="526" y2="138" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#a82450" />
+              <stop offset="100%" stopColor="#7a1537" />
+            </linearGradient>
+
+            <clipPath id="mapClip">
+              <rect width="600" height="395" />
+            </clipPath>
+          </defs>
+
+          <g clipPath="url(#mapClip)">
+            {/* Deep Sea Backdrop */}
+            <rect width="600" height="395" fill="url(#seaBackdrop)" />
+
+            {/* Cartographic Latitude / Longitude Graticule */}
+            <g stroke="#ffd9e4" strokeOpacity="0.08" strokeWidth="1">
+              <line x1="0" y1="72" x2="600" y2="72" />
+              <line x1="0" y1="144" x2="600" y2="144" />
+              <line x1="0" y1="216" x2="600" y2="216" />
+              <line x1="0" y1="288" x2="600" y2="288" />
+              <line x1="0" y1="360" x2="600" y2="360" />
+              <line x1="92" y1="0" x2="92" y2="395" />
+              <line x1="184" y1="0" x2="184" y2="395" />
+              <line x1="276" y1="0" x2="276" y2="395" />
+              <line x1="368" y1="0" x2="368" y2="395" />
+              <line x1="460" y1="0" x2="460" y2="395" />
+              <line x1="552" y1="0" x2="552" y2="395" />
+            </g>
+
+            {/* Equator Reference Line (0° Lat) */}
+            <line
+              x1="0"
+              y1="323"
+              x2="600"
+              y2="323"
+              stroke="#ffd9e4"
+              strokeOpacity="0.16"
+              strokeWidth="1"
+              strokeDasharray="3 5"
+            />
+            <text
+              x="16"
+              y="316"
+              fill="#ffd9e4"
+              fillOpacity="0.48"
+              fontFamily="'IBM Plex Mono', monospace"
+              fontSize="11"
+              letterSpacing="1"
+            >
+              0° EQUATOR
+            </text>
+
+            {/* Surrounding Landmasses: Thailand, Laos, Vietnam (Indochina context) */}
+            <path
+              d="M 110 0 H 592 L 560 45 L 575 110 L 542 150 L 495 162 L 452 178 L 415 154 L 380 135 L 323 115 L 300 104 L 235 95 L 212 79 L 185 112 L 146 140 L 122 108 L 96 54 Z"
+              fill="#5d142f"
+              stroke="#8a284b"
+              strokeOpacity="0.55"
+              strokeWidth="1.2"
+            />
+
+            {/* Malay Peninsula (Thailand South + Malaysia + Singapore) */}
+            <path
+              d="M 146 140 L 185 112 L 204 162 L 222 194 L 286 214 L 337 255 L 362 300 L 338 308 L 286 286 L 246 266 L 198 226 L 166 184 Z"
+              fill="#5d142f"
+              stroke="#8a284b"
+              strokeOpacity="0.55"
+              strokeWidth="1.2"
+            />
+
+            {/* Sumatra, Indonesia (Padang Origin Region) */}
+            <path
+              d="M 0 218 L 76 232 L 130 258 L 198 286 L 249 292 L 305 322 L 351 352 L 376 395 H 274 L 228 362 L 176 328 L 124 294 L 54 262 L 0 242 Z"
+              fill="#6f1737"
+              stroke="#ffd9e4"
+              strokeOpacity="0.4"
+              strokeWidth="1.3"
+            />
+
+            {/* West Borneo Edge */}
+            <path
+              d="M 524 395 L 538 346 L 564 318 L 600 304 V 395 Z"
+              fill="#521029"
+              stroke="#8a284b"
+              strokeOpacity="0.4"
+              strokeWidth="1"
+            />
+
+            {/* Cambodia Highlighted Territory */}
+            <path
+              d="M 305 77 L 402 65 L 462 66 L 526 75 L 526 99 L 462 124 L 415 129 L 378 133 L 346 133 L 323 115 Z"
+              fill="url(#cambodiaFill)"
+              stroke="#ffd23f"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+
+            {/* Tonle Sap Lake */}
+            <ellipse
+              cx="374"
+              cy="92"
+              rx="15"
+              ry="7"
+              transform="rotate(-24 374 92)"
+              fill="#3d0b1e"
+              fillOpacity="0.7"
+              stroke="#ffd9e4"
+              strokeOpacity="0.35"
+              strokeWidth="0.9"
+            />
+
+            {/* Subtle Regional Water & Land Labels */}
+            <text
+              x="64"
+              y="264"
+              fill="#ffd9e4"
+              fillOpacity="0.55"
+              fontFamily="'IBM Plex Mono', monospace"
+              fontSize="11"
+              letterSpacing="1.6"
+            >
+              SUMATRA
+            </text>
+            <text
+              x="442"
+              y="214"
+              fill="#ffd9e4"
+              fillOpacity="0.4"
+              fontFamily="'IBM Plex Mono', monospace"
+              fontSize="11"
+              letterSpacing="1.4"
+            >
+              SOUTH CHINA SEA
+            </text>
+
+            {/* Static Faint Corridor Guide */}
+            <path
+              d={ROUTE_PATH}
+              stroke="#ffd9e4"
+              strokeOpacity="0.24"
+              strokeWidth="1.5"
+              strokeDasharray="4 6"
+            />
+
+            {/* Animated Great-Circle Route Line */}
+            <path
+              className="map-route-draw"
+              d={ROUTE_PATH}
+              stroke="url(#routeArc)"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              pathLength={100}
+            />
+
+            {/* Distance & Transit Tag near Mid-Arc */}
+            <g transform="translate(226, 178)">
+              <rect
+                x="0"
+                y="0"
+                width="98"
+                height="24"
+                rx="12"
+                fill="#2a0614"
+                fillOpacity="0.88"
+                stroke="#ffd23f"
+                strokeOpacity="0.45"
+              />
+              <text
+                x="49"
+                y="16"
+                textAnchor="middle"
+                fill="#ffd23f"
+                fontFamily="'IBM Plex Mono', monospace"
+                fontSize="11"
+                fontWeight="500"
+                letterSpacing="0.8"
+              >
+                ~1,560 KM
+              </text>
+            </g>
+
+            {/* Animated Flight Plane Icon Along Route */}
+            <g className="map-plane-traveler" aria-hidden="true">
+              <circle r="10" fill="#ffd23f" fillOpacity="0.22" />
+              <path
+                d="M 8 0 L -5 -5.5 L -2.5 0 L -5 5.5 Z"
+                fill="#ffd23f"
+                stroke="#2a0614"
+                strokeWidth="0.8"
+                strokeLinejoin="round"
+              />
+            </g>
+
+            {/* Origin Node: Padang (PDG) */}
+            <g transform="translate(201, 340)">
+              <g className="map-pulse-ring map-pulse-origin">
+                <circle r="14" stroke="#ffd9e4" strokeOpacity="0.7" strokeWidth="1.5" />
+              </g>
+              <circle r="8" fill="#ffd9e4" fillOpacity="0.28" />
+              <circle r="4.5" fill="#ffffff" stroke="#8a1a3f" strokeWidth="1.5" />
+              <rect
+                x="-62"
+                y="-34"
+                width="124"
+                height="24"
+                rx="4"
+                fill="#2a0614"
+                fillOpacity="0.92"
+                stroke="#ffd9e4"
+                strokeOpacity="0.6"
+              />
+              <text
+                x="0"
+                y="-18"
+                textAnchor="middle"
+                fill="#ffffff"
+                fontFamily="'IBM Plex Mono', monospace"
+                fontSize="11.5"
+                fontWeight="600"
+                letterSpacing="0.9"
+              >
+                PADANG · PDG
+              </text>
+            </g>
+
+            {/* Destination Node: Cambodia (PNH) */}
+            <g transform="translate(412, 116)">
+              <g className="map-pulse-ring map-pulse-dest">
+                <circle r="16" stroke="#ffd23f" strokeOpacity="0.8" strokeWidth="1.6" />
+              </g>
+              <circle r="9" fill="#ffd23f" fillOpacity="0.3" />
+              <circle r="5" fill="#ffd23f" stroke="#3d0b1e" strokeWidth="1.5" />
+              <rect
+                x="-66"
+                y="-40"
+                width="132"
+                height="26"
+                rx="4"
+                fill="#2a0614"
+                fillOpacity="0.94"
+                stroke="#ffd23f"
+                strokeOpacity="0.78"
+              />
+              <text
+                x="0"
+                y="-23"
+                textAnchor="middle"
+                fill="#ffd23f"
+                fontFamily="'IBM Plex Mono', monospace"
+                fontSize="12"
+                fontWeight="600"
+                letterSpacing="1"
+              >
+                CAMBODIA · PNH
+              </text>
+            </g>
+
+            {/* Top Coordinate Strip */}
+            <rect
+              x="20"
+              y="18"
+              width="340"
+              height="32"
+              rx="6"
+              fill="#2a0614"
+              fillOpacity="0.84"
+              stroke="#ffd9e4"
+              strokeOpacity="0.22"
+            />
+            <text
+              x="34"
+              y="38"
+              fill="#ffd9e4"
+              fontFamily="'IBM Plex Mono', monospace"
+              fontSize="11.5"
+              letterSpacing="1.1"
+            >
+              INDONESIA (PDG) → CAMBODIA (PNH)
+            </text>
           </g>
-        </defs>
-
-        {/* Backdrop sky */}
-        <rect width="600" height="395" fill="url(#dawnSky)" />
-        <rect width="600" height="395" fill="url(#sunHalo)" />
-
-        {/* Subtle cartographic latitude/longitude grid */}
-        <g stroke="#ffffff" strokeOpacity="0.09" strokeWidth="1">
-          <line x1="0" y1="90" x2="600" y2="90" />
-          <line x1="0" y1="165" x2="600" y2="165" />
-          <line x1="0" y1="240" x2="600" y2="240" />
-          <line x1="0" y1="315" x2="600" y2="315" />
-          <line x1="120" y1="0" x2="120" y2="395" />
-          <line x1="240" y1="0" x2="240" y2="395" />
-          <line x1="360" y1="0" x2="360" y2="395" />
-          <line x1="480" y1="0" x2="480" y2="395" />
-        </g>
-
-        {/* Subtle Cambodian Rumduol blossom watermark motif */}
-        <g transform="translate(532, 118) rotate(-14) scale(1.25)" opacity="0.22">
-          <g fill="#ffffff" stroke="#f48fb1" strokeWidth="1.2">
-            <use href="#rumduolPetal" />
-            <use href="#rumduolPetal" transform="rotate(72)" />
-            <use href="#rumduolPetal" transform="rotate(144)" />
-            <use href="#rumduolPetal" transform="rotate(216)" />
-            <use href="#rumduolPetal" transform="rotate(288)" />
-            <circle r="7" fill="#ffd23f" stroke="none" />
-          </g>
-        </g>
-
-        {/* Solar / Horizon Disc */}
-        <circle cx="396" cy="248" r="88" stroke="#ffd23f" strokeOpacity="0.38" strokeWidth="1" />
-        <circle cx="396" cy="248" r="56" fill="#ffd23f" fillOpacity="0.18" />
-
-        {/* Top Header Coordinate Strip */}
-        <rect
-          x="28"
-          y="24"
-          width="544"
-          height="36"
-          rx="6"
-          fill="#3d0b1e"
-          fillOpacity="0.78"
-          stroke="#ffd9e4"
-          strokeOpacity="0.22"
-        />
-        <text
-          x="44"
-          y="46"
-          fill="#ffd9e4"
-          fontFamily="'IBM Plex Mono', monospace"
-          fontSize="12"
-          letterSpacing="1.4"
-        >
-          PDG · INDONESIA
-        </text>
-        <text
-          x="300"
-          y="46"
-          textAnchor="middle"
-          fill="#ffffff"
-          fillOpacity="0.82"
-          fontFamily="'IBM Plex Mono', monospace"
-          fontSize="11"
-          letterSpacing="1.2"
-        >
-          CORRIDOR
-        </text>
-        <text
-          x="556"
-          y="46"
-          textAnchor="end"
-          fill="#ffd23f"
-          fontFamily="'IBM Plex Mono', monospace"
-          fontSize="12"
-          letterSpacing="1.4"
-        >
-          PNH · CAMBODIA
-        </text>
-
-        {/* Great-Circle Meridian Arc */}
-        <path
-          d="M96 232C176 118 320 100 432 152"
-          stroke="url(#routeArc)"
-          strokeWidth="2.5"
-          strokeDasharray="6 5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M96 232C195 142 325 126 432 152"
-          stroke="#ffffff"
-          strokeOpacity="0.26"
-          strokeWidth="1"
-        />
-
-        {/* Origin Node: Padang (PDG) */}
-        <g transform="translate(96, 232)">
-          <circle r="11" fill="#ffd9e4" fillOpacity="0.24" />
-          <circle r="5" fill="#ffd9e4" />
-          <rect
-            x="-28"
-            y="16"
-            width="56"
-            height="24"
-            rx="4"
-            fill="#3d0b1e"
-            stroke="#ffd9e4"
-            strokeOpacity="0.58"
-          />
-          <text
-            x="0"
-            y="32"
-            textAnchor="middle"
-            fill="#ffffff"
-            fontFamily="'IBM Plex Mono', monospace"
-            fontSize="12"
-            fontWeight="600"
-          >
-            PDG
-          </text>
-        </g>
-
-        {/* Destination Node: Cambodia (PNH) */}
-        <g transform="translate(432, 152)">
-          <circle r="15" fill="#ffd23f" fillOpacity="0.26" />
-          <circle r="6" fill="#ffd23f" />
-          <rect
-            x="-50"
-            y="-42"
-            width="100"
-            height="26"
-            rx="4"
-            fill="#3d0b1e"
-            stroke="#ffd23f"
-            strokeOpacity="0.72"
-          />
-          <text
-            x="0"
-            y="-25"
-            textAnchor="middle"
-            fill="#ffd23f"
-            fontFamily="'IBM Plex Mono', monospace"
-            fontSize="12"
-            fontWeight="600"
-          >
-            CAMBODIA
-          </text>
-        </g>
-
-        {/* Distant Mekong Architectural Silhouette */}
-        <path
-          d="M0 356H104V322H128V300H142V322H176V356H246V314H264V294H278V314H310V356H600V395H0V356Z"
-          fill="#520e27"
-        />
-
-        {/* Stepped Cambodian Prang & Pavilion Architecture */}
-        <g fill="#2a0614">
-          <path d="M278 395V346H290V328H302V312H312V294L320 248L328 294H338V312H350V328H362V346H374V395Z" />
-          <path d="M362 395V332H376V308H392V284H406V258H418V232L428 174L438 232H450V258H464V284H480V308H494V332H508V395Z" />
-          <path d="M488 395V348H500V330H512V314H522V296L530 254L538 296H548V314H560V330H572V348H584V395Z" />
-          <rect x="0" y="372" width="600" height="23" />
-        </g>
-
-        {/* Gold architectural horizon highlight */}
-        <line x1="250" y1="372" x2="600" y2="372" stroke="#ffd23f" strokeOpacity="0.65" strokeWidth="1.5" />
-      </svg>
+        </svg>
+      </div>
 
       <div className="hero-dossier">
         <div className="hero-dossier-cell">
           <span className="hero-dossier-label">HOST PARTNER</span>
-          <strong className="hero-dossier-value" translate="no">
-            {programConfig.hostCompany}
-          </strong>
+          <div className="hero-dossier-partner">
+            <span className="hero-dossier-logo">
+              <img
+                src="/logos/ganjaya-logo.png"
+                alt="GANJAYA logo"
+                width={22}
+                height={22}
+                decoding="async"
+              />
+            </span>
+            <strong className="hero-dossier-value" translate="no">
+              {programConfig.hostCompany}
+            </strong>
+          </div>
         </div>
         <div className="hero-dossier-cell">
           <span className="hero-dossier-label">COHORT QUOTA</span>

@@ -120,7 +120,7 @@
   color: var(--ink-on-dark-muted);
 }
 
-/* Visual Frame + Crisp HTML Dossier Bar */
+/* Visual Frame + Animated Map + Crisp HTML Dossier Bar */
 .hero-visual-frame {
   position: relative;
   border-radius: var(--radius-lg);
@@ -130,9 +130,114 @@
   box-shadow: 0 24px 48px rgba(32, 4, 15, 0.5);
 }
 
+.hero-map-stage {
+  position: relative;
+}
+
+.hero-map-toggle {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(42, 6, 20, 0.88);
+  border: 1px solid rgba(255, 217, 228, 0.28);
+  color: var(--ink-on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.hero-map-toggle:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-map-toggle:hover {
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+  }
+}
+
 .hero-scene-svg {
   width: 100%;
   height: auto;
+}
+
+@keyframes mapDrawRoute {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mapPlaneFlight {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes mapBeaconPulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.map-route-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: mapDrawRoute 1350ms var(--ease-out) 220ms forwards;
+}
+
+.map-plane-traveler {
+  offset-path: path('M 201 340 Q 268 182 412 116');
+  offset-rotate: auto;
+  animation: mapPlaneFlight 4200ms var(--ease-in-out) 600ms infinite;
+}
+
+.map-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapBeaconPulse 2400ms var(--ease-out) infinite;
+}
+
+.map-pulse-dest {
+  animation-delay: 800ms;
+}
+
+.hero-visual-frame.is-map-paused .map-route-draw,
+.hero-visual-frame.is-map-paused .map-plane-traveler,
+.hero-visual-frame.is-map-paused .map-pulse-ring {
+  animation-play-state: paused;
 }
 
 .hero-dossier {
@@ -168,6 +273,31 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink-on-dark);
+}
+
+.hero-dossier-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.hero-dossier-logo {
+  width: 26px;
+  height: 26px;
+  padding: 2px;
+  border-radius: 6px;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-dossier-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .hero-dossier-value--gold {
@@ -280,5 +410,25 @@
   .hero-support-2,
   .hero-visual-enter {
     animation: heroFadeOnly 200ms ease both;
+  }
+
+  .map-route-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .map-plane-traveler {
+    animation: none;
+    offset-distance: 55%;
+    opacity: 1;
+  }
+
+  .map-pulse-ring {
+    animation: none;
+    opacity: 0.45;
+  }
+
+  .hero-map-toggle {
+    display: none;
   }
 }
