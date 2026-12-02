@@ -41,10 +41,23 @@ export function ApplySection({ onOpenRegistrationModal }: ApplySectionProps) {
         </div>
 
         <div className="contact-card">
-          <h3 className="contact-name" translate="no">
-            {programConfig.contactPerson}
-          </h3>
-          <p className="contact-role">Contact Person</p>
+          <div className="contact-profile">
+            <img
+              className="contact-avatar"
+              src="/images/leoman-twijaya.png"
+              alt={`Profile photo of ${programConfig.contactPerson}`}
+              width={80}
+              height={80}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="contact-identity">
+              <h3 className="contact-name" translate="no">
+                {programConfig.contactPerson}
+              </h3>
+              <p className="contact-role">Contact Person</p>
+            </div>
+          </div>
           <a
             className="contact-wa-link"
             href={programConfig.whatsappUrl}

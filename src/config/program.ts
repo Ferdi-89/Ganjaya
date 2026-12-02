@@ -191,7 +191,7 @@ export const programConfig = {
     },
   ] satisfies DateMilestone[],
 
-  applyEyebrow: 'READY TO GO GLOBAL?',
+  applyEyebrow: 'Your doubt is your loss. Register now !',
   applyHeading: 'APPLY NOW!',
   registerButtonLabel: 'REGISTER HERE',
   contactPerson: 'Leoman Twijaya',
